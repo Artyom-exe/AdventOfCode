@@ -33,7 +33,7 @@
 #             lights_on.remove((x, y))
 #           else:
 #             lights_on.add((x, y))
-  
+
 #   print(len(lights_on))
 
 
