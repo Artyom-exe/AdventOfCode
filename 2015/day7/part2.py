@@ -33,6 +33,7 @@ with open('input.txt') as f:
         left, right = line.strip().split(' -> ')
         instructions[right] = left
 
+# PART2
 a = get_value('a')
 instructions['b'] = str(a) 
 
