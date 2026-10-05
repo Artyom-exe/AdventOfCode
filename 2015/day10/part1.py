@@ -4,12 +4,12 @@ with open("input.txt") as f:
   for line in f:
     inpt = line.strip()
 
-for _ in range(50):
+for _ in range(40):
   i = 0
   new_inpt = []
   count = 0
-  inpt_lenght = len(inpt)
-  while i < inpt_lenght:
+  inpt_length = len(inpt)
+  while i < inpt_length:
     count += 1
     if i+1 < inpt_lenght:
       if inpt[i] != inpt[i+1]:
