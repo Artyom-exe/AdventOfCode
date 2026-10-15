@@ -1,36 +1,34 @@
-with open('test.txt') as f:
-  json = f.readline().strip()
+with open('input.txt') as f:
+  document = f.readline().strip()
 
-
-contain_red = ""
 digits = []
 i = 0
 
-while i < len(json):
-  if json[i] == '{':
+while i < len(document):
+  if document[i] == '{':
+    direct_document = ""
     save_index = i
     depth = 0
     while True:
-      if json[i] == '{':
+      if document[i] == '{' or document[i] == '[':
         depth += 1
-      elif json[i] == '}':
+      elif document[i] == '}' or document[i] == ']':
         depth -= 1
+      elif depth == 1:
+        direct_document += document[i]
       if depth == 0:
-        break
-      contain_red += json[i]
+        break 
       i += 1
 
-    if 'red' not in contain_red:
+    if ':\"red\"' not in direct_document:
       i = save_index
     
-    contain_red = ""
-    
-  if json[i].isdigit():
+  if document[i].isdigit():
     new_digit = ""
-    if i > 0 and json[i-1] == '-':
-      new_digit += json[i-1]
-    while json[i].isdigit():
-      new_digit += json[i]
+    if i > 0 and document[i-1] == '-':
+      new_digit += document[i-1]
+    while document[i].isdigit():
+      new_digit += document[i]
       i+=1
     digits.append(int(new_digit))
   else:
@@ -39,10 +37,20 @@ while i < len(json):
 print(sum(digits))
 
 # CLAUDE'S SOLUTION
-# import re
-#
+# import json
+
+# def total(node):
+#     if isinstance(node, int):
+#         return node
+#     if isinstance(node, list):
+#         return sum(total(x) for x in node)
+#     if isinstance(node, dict):
+#         if "red" in node.values():
+#             return 0
+#         return sum(total(v) for v in node.values())
+#     return 0
+
 # with open('input.txt') as f:
-#     json = f.readline().strip()
-#
-# numbers = re.findall(r'-?\d+', json)
-# print(sum(int(n) for n in numbers))
+#     data = json.load(f)
+
+# print(total(data))
