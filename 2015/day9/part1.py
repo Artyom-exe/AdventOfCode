@@ -4,28 +4,27 @@ routes = dict()
 towns = set()
 
 with open("input.txt") as f:
-  for line in f:
-    line = line.strip().split('to')
-    point_a = line[0].strip()
-    point_b = line[1].split('=')[0].strip()
-    distance = int(line[1].split('=')[1])
-    
-    routes[(point_a, point_b)] = distance
-    routes[(point_b, point_a)] = distance
+    for line in f:
+        line = line.strip().split("to")
+        point_a = line[0].strip()
+        point_b = line[1].split("=")[0].strip()
+        distance = int(line[1].split("=")[1])
 
+        routes[(point_a, point_b)] = distance
+        routes[(point_b, point_a)] = distance
 
-  for key in routes:
-    towns.add(key[0])
-  
-  shortess_distance = float('inf')
+    for key in routes:
+        towns.add(key[0])
 
-  for p in permutations(towns):
-    total_distance = 0
-    for i in range(len(p) - 1):
-      total_distance += routes[(p[i], p[i+1])]
-    shortess_distance = min(total_distance, shortess_distance)
+    shortess_distance = float("inf")
 
-  print(shortess_distance)
+    for p in permutations(towns):
+        total_distance = 0
+        for i in range(len(p) - 1):
+            total_distance += routes[(p[i], p[i + 1])]
+        shortess_distance = min(total_distance, shortess_distance)
+
+    print(shortess_distance)
 
 # CLAUDE'S SOLUTION
 # from itertools import permutations
@@ -57,7 +56,7 @@ with open("input.txt") as f:
 #     for sub_perm in permute(rest):
 #       permutations.append([elem] + sub_perm)
 #   return permutations
-  
+
 # EXERCICE RECURSION - total : somme les elements d'une liste, sans sum()
 # lst = [1, 2, 3, 4]
 
@@ -70,5 +69,5 @@ with open("input.txt") as f:
 #   first = lst[0]
 #   rest = lst[1:]
 #   return first + total(rest)
-  
+
 # print(total(lst))
