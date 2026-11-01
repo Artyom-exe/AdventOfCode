@@ -59,18 +59,18 @@
 # - Avec 1 seule marche restante, un pas de 2 est impossible : il faut l'empecher.
 
 
-def stairs(n):
-    if n == 0:
-        return [[]]
-    ways = []
-    for step in (1, 2):
-        if step <= n:
-            for rest in stairs(n - step):
-                ways.append([step] + rest)
-    return ways
+# def stairs(n):
+#     if n == 0:
+#         return [[]]
+#     ways = []
+#     for step in (1, 2):
+#         if step <= n:
+#             for rest in stairs(n - step):
+#                 ways.append([step] + rest)
+#     return ways
 
 
-print(stairs(2))
+# print(stairs(2))
 
 
 # EXERCICE 4 - change(n, coins)
@@ -85,3 +85,13 @@ print(stairs(2))
 # A ecrire SEUL, sans regarder les exercices au-dessus. Seulement AC/DC.
 # Question a te poser : pourquoi change(1, (2, 5)) renvoie [] et pas [[]] ?
 
+
+def change(n, coins):
+    if n == 0:
+        return [[]]
+    ways = []
+    for coin in coins:
+        if coin <= n:
+            for rest in change(n - coin, coins):
+                ways.append([coin] + rest)
+    return ways

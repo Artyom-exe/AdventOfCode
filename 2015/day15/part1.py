@@ -26,7 +26,6 @@ def score(split, ingredients):
 
 print(max(score(split, ingredients) for split in splits(len(ingredients), 100)))
 
-
 # CLAUDE'S SOLUTION
 # import re
 # from math import prod
