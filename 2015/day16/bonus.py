@@ -72,3 +72,19 @@ days = [
     "Thursday: wind: 30, temperature: 25, people: 4",
     "Friday: people: 5, sun: 9, rain: 1",
 ]
+
+
+def is_ok(name, value):
+    if name in ("temperature", "sun"):
+        return value > LIMITS[name]
+    elif name in ("wind", "rain"):
+        return value < LIMITS[name]
+    else:
+        return value == LIMITS[name]
+
+
+for line in days:
+    day, data = line.strip().split(": ", 1)
+    pairs = (pair.split(": ") for pair in data.split(", "))
+    if all(is_ok(name, int(value)) for name, value in pairs):
+        print(day)
