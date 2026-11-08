@@ -37,3 +37,21 @@ apartments = [
     "Apt E: parking: 2, rooms: 3, distance: 9",
     "Apt F: balcony: 1, rooms: 3, price: 899",
 ]
+
+
+def is_ok(name, value):
+    if name in ("rooms", "balcony"):
+        return value >= REQUIREMENTS[name]
+    elif name in ("price", "distance"):
+        return value < REQUIREMENTS[name]
+    elif name == "parking":
+        return value == REQUIREMENTS[name]
+    else:
+        return True
+
+
+for line in apartments:
+    apartment, features = line.strip().split(": ", 1)
+    pairs = (pair.split(": ") for pair in features.split(", "))
+    if all(is_ok(name, int(value)) for name, value in pairs):
+        print(apartment)
