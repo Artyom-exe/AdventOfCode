@@ -50,8 +50,51 @@ def is_ok(name, value):
         return True
 
 
+# VERSION 1
+
+# for line in apartments:
+#     passed = True
+#     apartment, features = line.split(": ", 1)
+#     features = features.split(", ")
+#     for feature in features:
+#         name, value = feature.split(": ")
+#         value = int(value)
+#         if name in ("rooms", "balcony"):
+#             if value < REQUIREMENTS[name]:
+#                 passed = False
+#                 break
+#         elif name in ("price", "distance"):
+#             if value >= REQUIREMENTS[name]:
+#                 passed = False
+#                 break
+#         elif name == "parking":
+#             if value != REQUIREMENTS[name]:
+#                 passed = False
+#                 break
+
+#     if passed:
+#         print(apartment)
+
+
+# VERSION 2
+
+# for line in apartments:
+#     apartment, features = line.strip().split(": ", 1)
+#     pairs = (pair.split(": ") for pair in features.split(", "))
+#     if all(is_ok(name, int(value)) for name, value in pairs):
+#         print(apartment)
+
+# VERSION 3
+
 for line in apartments:
-    apartment, features = line.strip().split(": ", 1)
-    pairs = (pair.split(": ") for pair in features.split(", "))
-    if all(is_ok(name, int(value)) for name, value in pairs):
+    passed = True
+    apartment, features = line.split(": ", 1)
+    features = features.split(", ")
+    for feature in features:
+        name, value = feature.split(": ")
+        value = int(value)
+        if not is_ok(name, value):
+            passed = False
+            break
+    if passed:
         print(apartment)
